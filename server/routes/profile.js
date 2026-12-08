@@ -104,10 +104,7 @@ router.get('/progress', authMiddleware, async (req, res) => {
 
         if (!vehicle) return res.json({ step: 4, data: { user, verification } });
 
-        const [subs] = await db.query('SELECT * FROM subscriptions WHERE user_id = ? AND status = "Active" AND end_date > NOW()', [req.user.id]);
-        
-        if (subs.length === 0) return res.json({ step: 6, vehicleId: vehicle.id, data: { user, verification, vehicle } });
-
+        // Once the user has submitted a vehicle, allow entry to the dashboard where subscriptions are managed.
         return res.json({ step: 7, data: { user, verification, vehicle } });
     } catch (err) {
         console.error(err);

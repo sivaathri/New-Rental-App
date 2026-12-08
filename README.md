@@ -7,7 +7,7 @@ This repository contains four applications that work together for the vehicle re
 | `server/` | Node.js, Express 5, MySQL (`mysql2`) | REST API, file uploads (`public/uploads`), and auto-table initialization | `http://localhost:5000` |
 | `client/` | React 19, Vite 8, Tailwind CSS 3 | Web portal for **Vehicle Owners** (`/`, `/register`, `/dashboard`) and **Master Admin** (`/admin`) | `http://localhost:5173` (`vite --host`) |
 | `Vehicels_Rent_Software/` | React 19, Vite 8, Tailwind CSS 4 | **User Web Storefront** to browse/filter vehicles, view favorites, and check enquiry history | `http://localhost:5173` (or `5174` if `client` is running) |
-| `user-app/` | React Native, Expo (`~54.0.0`) | **User Mobile App** for renters (browse vehicles, map view, favorites, service directory, history) | Expo Metro bundler (`expo start`) |
+| `user-app/` | React Native, Expo (`^58.1.1`) | **User Mobile App** for renters (browse vehicles, map view, favorites, service directory, history) | Expo Metro bundler (`expo start`) |
 
 ---
 

@@ -100,10 +100,16 @@ export default function RegistrationFlow() {
   const vehicleTypes = ["Car", "Bike", "Bus", "Van", "Mini-Van", "Mini-Bus", "Tempo_traveller", "traveller"];
 
   useEffect(() => {
+    const token = localStorage.getItem('token');
+    const localUser = JSON.parse(localStorage.getItem('user') || '{}');
+    if (!token) return navigate('/');
+    if (localUser.role === 'master') return navigate('/admin');
+
     profileAPI.getProgress()
       .then(res => {
-        if (res.data.step === 8) return navigate('/dashboard');
-        setStep(res.data.step);
+        if (res.data.step >= 7) return navigate('/dashboard');
+        // Owner Registry (step 2) now handles both profile details and KYC uploads, so step 3 maps to step 2.
+        setStep(res.data.step <= 3 ? 2 : res.data.step);
         if (res.data.vehicleId) setVehicleId(res.data.vehicleId);
         const data = res.data.data;
         if (data.user?.full_name) setProfile({ full_name: data.user.full_name, address: data.user.address || '', city: data.user.city || 'Pondicherry', email: data.user.email || '' });
