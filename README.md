@@ -38,12 +38,18 @@ This repository contains four applications that work together for the vehicle re
    DB_NAME=rental_db
    JWT_SECRET=secret
    ```
-4. **Create the MySQL database** (`rental_db`):
-   - If your local MySQL uses `host: localhost`, `user: root`, and an empty password:
+4. **Create the MySQL database (`rental_db`) and tables**:
+   - **Recommended (imports the full schema including all columns used by routes):**
+     ```bash
+     mysql -u root -p < schema.sql
+     ```
+     *(Or import `server/schema.sql` using phpMyAdmin / MySQL Workbench.)*
+   - **Alternative (empty DB via script, tables auto-created on server startup):**
+     If your local MySQL uses `host: localhost`, `user: root`, and an empty password:
      ```bash
      node setup-db.js
      ```
-   - If your MySQL uses a password or custom user, create the database manually in MySQL (`CREATE DATABASE IF NOT EXISTS rental_db;`) and set the matching values in `server/.env`.
+     *(If your MySQL uses a password or custom user, create the database manually in MySQL with `CREATE DATABASE IF NOT EXISTS rental_db;` and set the matching values in `server/.env`.)*
 5. **Start the server**:
    ```bash
    npm start
